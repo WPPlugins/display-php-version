@@ -2,12 +2,12 @@
 /*
 Plugin Name: Display PHP Version
 Description: Displays the current PHP version in the "At a Glance" admin dashboard widget.
-Version: 1.2
+Version: 1.3
 Author: David Gwyer
-Author URI: http://www.presscoders.com
+Author URI: http://www.wpgoplugins.com
 */
 
-/*  Copyright 2009 David Gwyer (email : d.v.gwyer@presscoders.com)
+/*  Copyright 2009 David Gwyer (email : david@wpgoplugins.com)
 
     This program is free software; you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -24,11 +24,12 @@ Author URI: http://www.presscoders.com
     Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
 
-function dpv_enqueue_script($hook) {
+function dpv_enqueue_script( $hook ) {
 
 	// only run on dashboard page
-	if( 'index.php' != $hook )
-        return;
+	if ( 'index.php' != $hook ) {
+		return;
+	}
 
 	// enqueue script to show PHP version
 	wp_enqueue_script( 'dpv_script', plugin_dir_url( __FILE__ ) . 'dpv.js' );
@@ -39,4 +40,5 @@ function dpv_enqueue_script($hook) {
 	) );
 
 }
+
 add_action( 'admin_enqueue_scripts', 'dpv_enqueue_script' );
