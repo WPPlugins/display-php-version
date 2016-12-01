@@ -1,9 +1,9 @@
 === Display PHP Version ===
 Contributors: dgwyer
-Tags: admin, dashboard, widget, display, PHP, version
+Tags: admin, server, support, version, dashboard, widget, display, PHP
 Requires at least: 2.7
 Tested up to: 4.7
-Stable tag: 1.3
+Stable tag: 1.4
 
 Displays the current PHP version in the "At a Glance" admin dashboard widget.
 
@@ -11,9 +11,7 @@ Displays the current PHP version in the "At a Glance" admin dashboard widget.
 
 Displays the current PHP version in the "At a Glance" admin dashboard widget.
 
-Please rate the Plugin if you find it useful, thanks.
-
-Check out our other WordPress plugins <a href="http://www.wpgothemes.com" target="_blank">here</a>.
+Please rate the Plugin if you find it useful, thanks. Also, why not take a moment to check out our other WordPress plugins <a href="http://www.wpgoplugins.com" target="_blank">here</a>.
 
 == Installation ==
 
@@ -30,6 +28,10 @@ Instructions for installing the Display PHP Version Plugin.
 1. Show the current PHP version.
 
 == Changelog ==
+
+*1.4 update*
+
+* Plugin meta information, and a link, updated.
 
 *1.3 update*
 
