@@ -2,7 +2,7 @@
 /*
 Plugin Name: Display PHP Version
 Description: Displays the current PHP version in the "At a Glance" admin dashboard widget.
-Version: 1.6
+Version: 1.7
 Author: David Gwyer
 Author URI: http://www.wpgoplugins.com
 */
@@ -32,7 +32,7 @@ function dpv_enqueue_script( $hook ) {
 	}
 
 	// enqueue script to show PHP version
-	wp_enqueue_script( 'dpv_script', plugin_dir_url( __FILE__ ) . 'dpv.js' );
+	wp_enqueue_script( 'dpv_script', plugin_dir_url( __FILE__ ) . 'dpv.js', array(), 1.7 );
 
   // Remove '5.5.5-' prefix on Windows OS.
   $fullver = mysqli_get_server_info( mysqli_connect( DB_HOST, DB_USER, DB_PASSWORD, DB_NAME ) );
