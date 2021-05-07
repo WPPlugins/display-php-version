@@ -2,7 +2,7 @@
 /*
 Plugin Name: Display PHP Version
 Description: Displays the current PHP version in the "At a Glance" admin dashboard widget.
-Version: 1.5
+Version: 1.6
 Author: David Gwyer
 Author URI: http://www.wpgoplugins.com
 */
@@ -27,18 +27,35 @@ Author URI: http://www.wpgoplugins.com
 function dpv_enqueue_script( $hook ) {
 
 	// only run on dashboard page
-	if ( 'index.php' != $hook ) {
+	if ( 'index.php' !== $hook ) {
 		return;
 	}
 
 	// enqueue script to show PHP version
 	wp_enqueue_script( 'dpv_script', plugin_dir_url( __FILE__ ) . 'dpv.js' );
 
+  // Remove '5.5.5-' prefix on Windows OS.
+  $fullver = mysqli_get_server_info( mysqli_connect( DB_HOST, DB_USER, DB_PASSWORD, DB_NAME ) );
+  $pattern = '/^5.5.5-/i';
+  $mysqlver = preg_replace($pattern, '', $fullver);
+
 	// pass the PHP version to JavaScript
 	wp_localize_script( 'dpv_script', 'dpvObj', array(
-		'phpVersion' => phpversion()
+		'phpversion' => phpversion(),
+    'mysqlversion' =>   $mysqlver
 	) );
-
 }
-
 add_action( 'admin_enqueue_scripts', 'dpv_enqueue_script' );
+
+// Add donation link.
+add_filter( 'plugin_action_links_display-php-version/display-php-version.php', function ( $links ) {
+
+	// Create the link.
+	$settings_link = "<a title='Please help support our open source work!' href='https://www.paypal.com/biz/fund?id=6EW7V4MWJP8ZE' target='_blank'>Donate</a>";
+	// Adds the link to the end of the array.
+	array_push(
+		$links,
+		$settings_link
+	);
+	return $links;
+} );
