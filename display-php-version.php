@@ -2,7 +2,7 @@
 /*
 Plugin Name: Display PHP Version
 Description: Displays the current PHP version in the "At a Glance" admin dashboard widget.
-Version: 1.7
+Version: 1.8
 Author: David Gwyer
 Author URI: http://www.wpgoplugins.com
 */

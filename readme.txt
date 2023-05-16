@@ -2,14 +2,14 @@
 Contributors: dgwyer, wpgoplugins
 Tags: admin, server, support, version, dashboard, widget, display, PHP
 Requires at least: 3.0
-Tested up to: 5.7.1
-Stable tag: 1.7
+Tested up to: 6.2
+Stable tag: 1.8
 
-Displays the currently installed PHP version in the "At a Glance" admin dashboard widget.
+Displays the currently installed PHP/MySQL version in the "At a Glance" admin dashboard widget.
 
 == Description ==
 
-Very lightweight and simple plugin that displays the currently installed PHP version in the "At a Glance" admin dashboard widget.
+Very lightweight and simple plugin that displays the currently installed PHP/MySQL version in the "At a Glance" admin dashboard widget.
 
 In the latest plugin version you can also view the current MySQL version when hovering over the PHP version text. We chose to implement it this way as you may not need to know the MySQL version as often as the PHP version, and it just adds unnecessary visual noise.
 
